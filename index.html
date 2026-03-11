@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Product Manager - Marketing Challenge 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4F46E5;
+            --primary-dark: #4338CA;
+            --secondary: #06B6D4;
+            --accent: #F59E0B;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --gray: #6B7280;
+            --success: #10B981;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .tab.active {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.05) 0%, rgba(79, 70, 229, 0.1) 100%);
+        }
+
+        .tab-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .tab-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .tab-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .content-section {
+            display: none;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            color: var(--dark);
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem 0;
+            padding-left: 1rem;
+            border-left: 4px solid var(--secondary);
+        }
+
+        h4 {
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+            margin: 1.25rem 0 0.75rem 0;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(79, 70, 229, 0.1) 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border-left: 5px solid var(--secondary);
+        }
+
+        .task-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .task-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid #E5E7EB;
+            transition: all 0.3s ease;
+        }
+
+        .task-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.15);
+        }
+
+        .task-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        ul {
+            margin: 1rem 0 1rem 2rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+            line-height: 1.8;
+        }
+
+        .deliverable-box {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0.2) 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border: 2px solid var(--accent);
+        }
+
+        .evaluation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .eval-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--success);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .competitor-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .competitor-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .competitor-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .competitor-table tr:hover {
+            background: rgba(79, 70, 229, 0.05);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+
+        .badge-primary {
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+        }
+
+        .badge-secondary {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--secondary);
+        }
+
+        .badge-accent {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                min-width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .pmf-section {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border-left: 5px solid var(--success);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 AI Product Manager Marketing Challenge</h1>
+            <p class="subtitle">Go-to-Market Strategy Case Studies | March 2026</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">₹2,271M</span>
+                    <span class="stat-label">India HRMS Market by 2031</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">$7.62B</span>
+                    <span class="stat-label">Global Coding Platform Market by 2033</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">15.8%</span>
+                    <span class="stat-label">CAGR Growth Rate</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <div class="tab active" onclick="showContent('hrms')">
+                <span class="tab-icon">👥</span>
+                <div class="tab-title">Problem 1: HRMS Platform</div>
+                <div class="tab-desc">Next-Gen HR Management System</div>
+            </div>
+            <div class="tab" onclick="showContent('coding')">
+                <span class="tab-icon">💻</span>
+                <div class="tab-title">Problem 2: Coding Labs</div>
+                <div class="tab-desc">Enterprise Coding Platform</div>
+            </div>
+            <div class="tab" onclick="showContent('learning')">
+                <span class="tab-icon">🎓</span>
+                <div class="tab-title">Problem 3: AI Learning</div>
+                <div class="tab-desc">Enterprise Learning Platform</div>
+            </div>
+        </div>
+
+        <!-- HRMS Content -->
+        <div id="hrms" class="content-section active">
+            <h2>🎯 Go-to-Market Strategy for Next-Generation HRMS Platform</h2>
+            
+            <div class="highlight-box">
+                <h3>📊 Market Context</h3>
+                <p><strong>The India HRMS market is booming:</strong> Valued at ₹870.46M in 2025, projected to reach ₹2,271.52M by 2031 with a 17.34% CAGR. Organizations are rapidly modernizing HR operations through AI-driven automation and advanced analytics.</p>
+                <p><strong>Key Competitors:</strong> Darwinbox, Keka, HR One</p>
+            </div>
+
+            <h3>🎯 The Challenge</h3>
+            <p>Design a market entry and competitive strategy for a new HRMS platform with AI-driven automation, improved employee experience, and advanced analytics for HR leaders. Your solution must enable the company to compete with established HR tech players in the enterprise and mid-market segment.</p>
+
+            <div class="pmf-section">
+                <h3>🔍 Market Signal Discovery &amp; Product-Market Fit (PMF)</h3>
+                <p><strong>CRITICAL FIRST STEP:</strong> Before defining your ICP, you must identify which market segments are most accessible and aligned with the company's strengths.</p>
+                <h4>Research Requirements:</h4>
+                <ul>
+                    <li>Analyze company's LinkedIn, website, events (roundtables/webinars), and public presence</li>
+                    <li>Decode the company's positioning and capabilities</li>
+                    <li>Identify <strong>20 potential companies</strong> across relevant industries (NSE/BSE listed, industry reports)</li>
+                    <li>Create a <strong>scoring and prioritization framework</strong> (company size, budget potential, digital maturity, product relevance)</li>
+                    <li>Shortlist <strong>top 5 companies</strong> based on scoring mechanism</li>
+                    <li>Conduct deeper ICP analysis: decision-makers, needs, adoption readiness</li>
+                    <li>Compare two different segments (e.g., premium vs mid-market) with customized positioning</li>
+                </ul>
+            </div>
+
+            <div class="task-grid">
+                <div class="task-card">
+                    <div class="task-number">1</div>
+                    <h4>Ideal Customer Profile (ICP)</h4>
+                    <ul>
+                        <li>Target industries (IT, startups, manufacturing, BFSI)</li>
+                        <li>Company size (SME, mid-market, enterprise)</li>
+                        <li>HR team maturity &amp; digital adoption</li>
+                        <li>Key decision makers (CHRO, HR Head, CIO)</li>
+                        <li>Core HR challenges</li>
+                    </ul>
+                    <p><strong>Select 5 companies matching ICP</strong> and create pitch proposals with:</p>
+                    <ul>
+                        <li>Company overview</li>
+                        <li>Employee size</li>
+                        <li>Current HR tech maturity</li>
+                        <li>Why they're potential customers</li>
+                    </ul>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-number">2</div>
+                    <h4>Customer Segmentation</h4>
+                    <ul>
+                        <li>Budget potential</li>
+                        <li>HR tech maturity</li>
+                        <li>Readiness to adopt new platforms</li>
+                        <li>Strategic value</li>
+                    </ul>
+                    <p><strong>Market research:</strong> Check signaling and justify customer relevance. Identify top priority segment and explain targeting rationale.</p>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-number">3</div>
+                    <h4>Competitor Benchmarking</h4>
+                    <p>Analyze competitive landscape:</p>
+                    <table class="competitor-table">
+                        <thead>
+                            <tr>
+                                <th>Competitor</th>
+                                <th>Key Strength</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Darwinbox</strong></td>
+                                <td>Powerful, setup-heavy implementation</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Keka</strong></td>
+                                <td>Clean UX, faster time-to-adoption</td>
+                            </tr>
+                            <tr>
+                                <td><strong>HR One</strong></td>
+                                <td>Integrated HR functionalities</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Create segmentation matrix:</strong> Position Rabbitt AI's Agentic HRMS alongside competitors.</p>
+                    <p><strong>Identify objections:</strong> Vendor lock-in, feature gaps, pricing, implementation challenges.</p>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-number">4</div>
+                    <h4>Positioning &amp; Product Strategy</h4>
+                    <p><strong>Positioning Strategy:</strong></p>
+                    <ul>
+                        <li>Core value proposition</li>
+                        <li>Differentiation from competitors</li>
+                        <li>Customer pain point messaging</li>
+                    </ul>
+                    <p><strong>Product Recommendations:</strong> Recommend 4 new features supported by:</p>
+                    <ul>
+                        <li>Customer needs analysis</li>
+                        <li>Competitive gaps</li>
+                        <li>Market trends</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="deliverable-box">
+                <h3>📦 Deliverables</h3>
+                <p><strong>PowerPoint Presentation (10-12 slides):</strong></p>
+                <ul>
+                    <li>ICP Definition &amp; Company Research</li>
+                    <li>Customer Segmentation &amp; Prioritization</li>
+                    <li>Competitor Benchmarking &amp; Objection Analysis</li>
+                    <li>Positioning Strategy &amp; Feature Recommendations</li>
+                </ul>
+            </div>
+
+            <div class="evaluation-grid">
+                <div class="eval-item">
+                    <strong>✓ Market Research Quality</strong>
+                </div>
+                <div class="eval-item">
+                    <strong>✓ Strategic ICP Clarity</strong>
+                </div>
+                <div class="eval-item">
+                    <strong>✓ Competitor Analysis Depth</strong>
+                </div>
+                <div class="eval-item">
+                    <strong>✓ Positioning Practicality</strong>
+                </div>
+                <div class="eval-item">
+                    <strong>✓ Feature Innovation</strong>
+                </div>
+                <div class="eval-item">
+                    <strong>✓ Presentation Structure</strong>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <h3 style="color: white; margin-bottom: 0.5rem;">Ready to Submit?</h3>
+                <p style="opacity: 0.9;">Complete your HRMS Platform strategy and submit your presentation</p>
+                <a href="https://docs.google.com/forms/d/10Lujn_-Ti-eatKC7u2nWk5PhXTrpGvUMsqmO9fc3i0g/viewform?edit_requested=true" class="cta-button" target="_blank">Submit Your Solution →</a>
+            </div>
+        </div>
+
+        <!-- Coding Labs Content -->
+        <div id="coding" class="content-section">
+            <h2>💻 Go-to-Market Strategy for Enterprise Coding Labs Platform</h2>
+            
+            <div class="highlight-box">
+                <h3>📊 Market Context</h3>
+                <p><strong>The global coding assessment platform market is exploding:</strong> Valued at $1.2-2.34B in 2024, projected to reach $4.49-7.62B by 2033 with a 15.2-18.4% CAGR. Organizations are investing heavily in developer assessment tools and hands-on learning platforms.</p>
+                <p><strong>Key Competitors:</strong> HackerRank, CodeSignal, LeetCode, HackerEarth, CoderPad</p>
+            </div>
+
+            <h3>🎯 The Challenge</h3>
+            <p>Develop a market strategy and competitive positioning plan for a Coding Labs Platform that enables universities and enterprises to run hands-on coding environments, technical assessments, and project-based learning programs.</p>
+
+            <div class="pmf-section">
+                <h3>🔍 Market Signal Discovery &amp; Product-Market Fit (PMF)</h3>
+                <p><strong>CRITICAL FIRST STEP:</strong> Identify which market segments are most accessible and aligned with the company's strengths.</p>
+                <h4>Research Requirements:</h4>
+                <ul>
+                    <li>Research company's LinkedIn, website, events, and public presence</li>
+                    <li>Decode positioning and capabilities</li>
+                    <li>Identify <strong>20 potential companies/universities</strong> (NSE/BSE listed, industry reports)</li>
+                    <li>Create <strong>scoring framework</strong> (size, budget, digital maturity, product relevance)</li>
+                    <li>Shortlist <strong>top 5 organizations</strong></li>
+                    <li>Deep ICP analysis: decision-makers, needs, adoption readiness</li>
+                    <li>Compare segments (universities vs enterprises; premium vs mid-market)</li>
+                </ul>
+            </div>
+
+            <div class="task-grid">
+                <div class="task-card">
+                    <div class="task-number">1</div>
+                    <h4>Ideal Customer Profile (ICP)</h4>
+                    <p>Define ICP covering:</p>
+                    <ul>
+                        <li>Target segments (universities, IT companies, edtech, training institutes)</li>
+                        <li>Organization size &amp; scale</li>
+                        <li>Key decision makers (CTO, Head of Engineering, University Dean, Training Head)</li>
+                        <li>Core challenges</li>
+                        <li>Adoption drivers</li>
+                    </ul>
+                    <p><strong>Select 5 organizations</strong> matching ICP and research:</p>
+                    <ul>
+                        <li>Organization overview</li>
+                        <li>Current technical training infrastructure</li>
+                        <li>Why they need coding labs</li>
+                    </ul>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-number">2</div>
+                    <h4>Customer Segmentation</h4>
+                    <p>Segment based on:</p>
+                    <ul>
+                        <li>Budget potential</li>
+                        <li>Technical maturity</li>
+                        <li>Hiring needs</li>
+                        <li>Training infrastructure</li>
+                    </ul>
+                    <p><strong>Create segmentation matrix:</strong></p>
+                    <ul>
+                        <li>High priority targets</li>
+                        <li>Medium priority targets</li>
+                        <li>Long-term prospects</li>
+                    </ul>
+                    <p>Explain segment targeting rationale.</p>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-number">3</div>
+                    <h4>Competitor Benchmarking</h4>
+                    <p>Analyze major platforms:</p>
+                    <div style="margin: 1rem 0;">
+                        <span class="badge badge-primary">HackerRank</span>
+                        <span class="badge badge-secondary">CodeSignal</span>
+                        <span class="badge badge-accent">LeetCode</span>
+                        <span class="badge badge-primary">HackerEarth</span>
+                        <span class="badge badge-secondary">CoderPad</span>
+                    </div>
+                    <p><strong>Analysis should include:</strong></p>
+                    <ul>
+                        <li>Key features</li>
+                        <li>Target customer segments</li>
+                        <li>Pricing positioning</li>
+                        <li>Strengths &amp; weaknesses</li>
+                    </ul>
+                    <p><strong>Identify objections:</strong> Existing platform usage, pricing, integration challenges.</p>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-number">4</div>
+                    <h4>Positioning &amp; Features</h4>
+                    <p><strong>Positioning Strategy:</strong></p>
+                    <ul>
+                        <li>Core value proposition</li>
+                        <li>Key differentiators vs competitors</li>
+                        <li>Messaging for universities vs enterprises</li>
+                    </ul>
+                    <p><strong>Product Recommendations:</strong> 4 features to strengthen market adoption based on research insights.</p>
+                </div>
+            </div>
+
+            <div class="deliverable-box">
+                <h3>📦 Deliverables</h3>
+                <p><strong>PowerPoint Presentation (10-12 slides):</strong></p>
+                <ul>
+                    <li>ICP Definition &amp; Research</li>
+                    <li>Customer Segmentation</li>
+                    <li>Competitor Benchmarking</li>
+                    <li>Positioning Strategy &amp; Feature Recommendations</li>
+                </ul>
+            </div>
+
+            <div class="cta-section">
+                <h3 style="color: white; margin-bottom: 0.5rem;">Ready to Submit?</h3>
+                <p style="opacity: 0.9;">Complete your Coding Labs Platform strategy and submit your presentation</p>
+                <a href="https://docs.google.com/forms/d/10Lujn_-Ti-eatKC7u2nWk5PhXTrpGvUMsqmO9fc3i0g/viewform?edit_requested=true" class="cta-button" target="_blank">Submit Your Solution →</a>
+            </div>
+        </div>
+
+        <!-- AI Learning Content -->
+        <div id="learning" class="content-section">
+            <h2>🎓 Market Strategy for AI-Powered Learning Platform</h2>
+            
+            <div class="highlight-box">
+                <h3>📊 Market Context</h3>
+                <p><strong>Enterprise L&amp;D is transforming:</strong> Organizations are investing heavily in AI-driven learning platforms for upskilling and digital transformation. By 2026, VR training usage is predicted to rise by 37%, and AI-powered personalization is becoming the standard.</p>
+                <p><strong>Key Competitors:</strong> Coursera for Business, Udemy Business, Degreed, EdCast, Docebo</p>
+            </div>
+
+            <h3>🎯 The Challenge</h3>
+            <p>Develop a go-to-market strategy and competitive positioning plan for an AI-powered learning platform that helps organizations identify skill gaps and deliver personalized learning experiences for employees.</p>
+
+            <div class="pmf-section">
+                <h3>🔍 Market Signal Discovery &amp; Product-Market Fit (PMF)</h3>
+                <p><strong>CRITICAL FIRST STEP:</strong> Identify which market segments are most accessible before defining ICP.</p>
+                <h4>Research Requirements:</h4>
+                <ul>
+                    <li>Analyze company's LinkedIn, website, events, and public presence</li>
+                    <li>Decode positioning and capabilities</li>
+                    <li>Identify <strong>20 potential companies</strong> (NSE/BSE listed, industry reports)</li>
+                    <li>Create <strong>scoring framework</strong> (size, budget, digital maturity, relevance)</li>
+                    <li>Shortlist <strong>top 5 companies</strong></li>
+                    <li>Deep ICP analysis: decision-makers, needs, adoption readiness</li>
+                    <li>Compare segments (e.g., premium vs mid-market) with differentiated positioning</li>
+                </ul>
+            </div>
+
+            <div class="task-grid">
+                <div class="task-card">
+                    <div class="task-number">1</div>
+                    <h4>Ideal Customer Profile (ICP)</h4>
+                    <p>Define ICP including:</p>
+                    <ul>
+                        <li>Target industries (IT, BFSI, consulting, product companies)</li>
+                        <li>Company size</li>
+                        <li>L&amp;D maturity</li>
+                        <li>Key decision makers (CHRO, Head of L&amp;D, CIO)</li>
+                    </ul>
+                    <p><strong>Select 5 companies</strong> fitting ICP and conduct research on:</p>
+                    <ul>
+                        <li>L&amp;D infrastructure</li>
+                        <li>Training challenges</li>
+                        <li>AI skill development needs</li>
+                    </ul>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-number">2</div>
+                    <h4>Customer Segmentation</h4>
+                    <p>Segment companies by:</p>
+                    <ul>
+                        <li>Training budgets</li>
+                        <li>Workforce size</li>
+                        <li>Digital maturity</li>
+                        <li>Urgency for AI skill development</li>
+                    </ul>
+                    <p><strong>Create framework identifying:</strong></p>
+                    <ul>
+                        <li>High priority targets</li>
+                        <li>Medium priority targets</li>
+                        <li>Long-term prospects</li>
+                    </ul>
+                    <p>Explain segment attractiveness.</p>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-number">3</div>
+                    <h4>Competitor Benchmarking</h4>
+                    <p>Analyze enterprise learning market competitors:</p>
+                    <table class="competitor-table">
+                        <thead>
+                            <tr>
+                                <th>Platform</th>
+                                <th>Key Feature</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Coursera for Business</strong></td>
+                                <td>University partnerships, certificates</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Udemy Business</strong></td>
+                                <td>Large course library, affordable</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Degreed</strong></td>
+                                <td>Skill tracking, content aggregation</td>
+                            </tr>
+                            <tr>
+                                <td><strong>EdCast</strong></td>
+                                <td>AI-powered knowledge cloud</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Docebo</strong></td>
+                                <td>AI-powered LMS platform</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Identify objections:</strong> Existing LMS investments, costs, adoption challenges.</p>
+                </div>
+
+                <div class="task-card">
+                    <div class="task-number">4</div>
+                    <h4>Positioning &amp; Product Strategy</h4>
+                    <p><strong>Positioning Strategy:</strong></p>
+                    <ul>
+                        <li>Platform differentiation</li>
+                        <li>Enterprise learning problem solutions</li>
+                        <li>Messaging for HR &amp; L&amp;D leaders</li>
+                    </ul>
+                    <p><strong>Product Recommendations:</strong> 4 features improving product-market fit, supported by research insights.</p>
+                </div>
+            </div>
+
+            <div class="deliverable-box">
+                <h3>📦 Deliverables</h3>
+                <p><strong>PowerPoint Presentation (10-12 slides):</strong></p>
+                <ul>
+                    <li>ICP Definition &amp; Research</li>
+                    <li>Customer Segmentation</li>
+                    <li>Competitor Benchmarking</li>
+                    <li>Positioning Strategy &amp; Feature Recommendations</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <h3>🎯 2026 Enterprise L&amp;D Trends</h3>
+                <ul>
+                    <li><strong>AI-Powered Personalization:</strong> Platforms analyze learner behavior and adapt content in real-time</li>
+                    <li><strong>VR/AR Integration:</strong> Immersive training environments for practical skill development</li>
+                    <li><strong>Skills-Based Architecture:</strong> Moving from course catalogs to skill taxonomies</li>
+                    <li><strong>Performance Integration:</strong> Connecting learning activity to business results</li>
+                    <li><strong>Microlearning:</strong> Bite-sized, on-demand learning integrated with workplace tools</li>
+                </ul>
+            </div>
+
+            <div class="cta-section">
+                <h3 style="color: white; margin-bottom: 0.5rem;">Ready to Submit?</h3>
+                <p style="opacity: 0.9;">Complete your AI Learning Platform strategy and submit your presentation</p>
+                <a href="https://docs.google.com/forms/d/10Lujn_-Ti-eatKC7u2nWk5PhXTrpGvUMsqmO9fc3i0g/viewform?edit_requested=true" class="cta-button" target="_blank">Submit Your Solution →</a>
+            </div>
+        </div>
+
+        <div class="scroll-top" onclick="scrollToTop()">↑</div>
+    </div>
+
+    <script>
+        function showContent(contentId) {
+            // Hide all content sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected content
+            document.getElementById(contentId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.currentTarget.classList.add('active');
+            
+            // Scroll to top of content
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Show/hide scroll to top button
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.querySelector('.scroll-top');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // Add smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
